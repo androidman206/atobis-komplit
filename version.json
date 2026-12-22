@@ -1,6 +1,6 @@
 {
-  "versionCode": 8,
-  "versionName": "1.7",
-  "apkUrl": "https://github.com/androidman206/atobis-komplit/releases/download/v1.7/AtobisKomplit-1.7-30b26451.apk",
-  "notes": "تحديث 1.7: تحسينات وإصلاحات في اللعبة."
+  "versionCode": 9,
+  "versionName": "1.8",
+  "apkUrl": "https://github.com/androidman206/atobis-komplit/releases/download/v1.8/AtobisKomplit-1.8-1238f932.apk",
+  "notes": "تحديث 1.8: التطبيق بقى ينبهك لو فيه نسخة أحدث وينزّلها من جواه."
 }
