@@ -1,15 +1,37 @@
-# أتوبيس كومبليت 3.1 — مصدر البناء المرجعي
+# أتوبيس كومبليت 3.2 — مصدر البناء المرجعي
 
 ## إيه ده؟
 المشروع الكامل المفكوك بـapktool 2.11.1 (smali + resources + manifest + assets). المصدر الأصلي
 (Kotlin) ضاع مع بيئة البناء القديمة، فده بقى المصدر المرجعي الوحيد للمشروع.
 
 - package: `com.atobis.komplit`
-- versionCode: **19**
-- versionName: **3.1**
+- versionCode: **20**
+- versionName: **3.2**
 - minSdk 24 / targetSdk 34
 
 ## تاريخ التعديلات
+
+### 3.2 (versionCode 20) — الإصلاح الجذري لتصفير حالة الإرسال
+المشكلة: في الأونلاين (host) وبعد أول جولة، اللاعب اللي عمل submit بيتقفل عليه:
+شاشة «مستنيين الباقي» والمدخلات مقفولة رغم إن المؤقت شغال والجولة جديدة.
+
+السبب الجذري: في `GameActivity.render()` كان التصفير معلّق على
+`this.state.getRound() != s.getRound()`، و`GameState` هو نفس الأوبجكت اللي GameCore
+بيعمل له mutate ويبعته في كل emit — فالشرط بيقارن الأوبجكت بنفسه وبيبقى false دايمًا.
+نفس المشكلة كانت في مقارنة الـphase (`if (phase != s.getPhase())`) اللي كانت كمان dead code.
+
+الإصلاح في `smali/com/atobis/komplit/ui/GameActivity.smali`:
+1. حقول جديدة: `lastRound:I`، `lastTurn:I`، `prevPhase:Lcom/atobis/komplit/core/Phase;`
+2. في `render()`: لو `lastRound != s.getRound()` أو `lastTurn != s.getInputTurn()` →
+   تحديث الحقلين + `localSubmitted = false` + `sentCollectFor = -1`.
+3. في نهاية `render()`: مقارنة الـphase بقت مع `prevPhase` (enum identity) بدل `this.state`،
+   وبتحدّث `prevPhase` — يعني `submittedRound`/`lastCountdown`/`lastTickSecond` بيتصفروا فعلاً
+   مع كل دخول في ROUND، و`Sfx.ok()` بيتشغل عند SCORING زي ما كان مقصود.
+4. شيل ترقيعة 3.0 (`if (MODE_LOCAL) z = false;`) — مبقى ليها لازمة، والتصفير الحقيقي بيغطي
+   الفردي والتبادل على موبايل واحد والأونلاين host/guest.
+
+نتيجة جانبية مفيدة: في التبادل المحلي، لو وقت اللاعب التاني خلص بقى فيه إرسال تلقائي
+(كان معطّل قبل كده بسبب نفس الـdead reset).
 
 ### 3.1 (versionCode 19)
 1. **نص كود الغرفة:** `res/layout/activity_lobby.xml` — كان «هيطلعلك كود من ٦ حروف…»
@@ -40,14 +62,14 @@ java -jar apktool.jar b . -o unsigned.apk
 zipalign -p -f 4 unsigned.apk aligned.apk
 apksigner sign --ks atobis-release.jks --ks-key-alias atobis \
   --ks-pass pass:<PASSWORD> --key-pass pass:<PASSWORD> \
-  --v2-signing-enabled true --v3-signing-enabled true --out AtobisKomplit-3.1.apk aligned.apk
-apksigner verify --verbose AtobisKomplit-3.1.apk
+  --v2-signing-enabled true --v3-signing-enabled true --out AtobisKomplit-3.2.apk aligned.apk
+apksigner verify --verbose AtobisKomplit-3.2.apk
 ```
 
 أو استخدم `build.sh` جوه نفس المجلد.
 
 ## مفتاح التوقيع
-`atobis-release.jks` (alias: `atobis`) — نفس المفتاح اللي اتوقّعت بيه 3.0، وده اللي بيخلي
+`atobis-release.jks` (alias: `atobis`) — نفس المفتاح اللي اتوقّعت بيه 3.0 و3.1، وده اللي بيخلي
 التحديث من جوه اللعبة يشتغل فوق 3.0 من غير إزالة.
 بصمة الشهادة SHA-256:
 `46b2db6905a0fb1bf7f643ec8a7aa7d9d2c843837b6674226df921bfe340e690`
@@ -57,4 +79,4 @@ apksigner verify --verbose AtobisKomplit-3.1.apk
 
 ## التحديث من جوه التطبيق
 التطبيق بيقرأ `version.json` من GitHub (`androidman206/atobis-komplit`) ويقارن versionCode.
-لازم يترفع 3.1 (APK + version.json بـ 19/3.1) عشان التحديث من جوه اللعبة يشتغل.
+لازم يترفع 3.2 (APK + version.json بـ 20/3.2) عشان التحديث من جوه اللعبة يشتغل.
