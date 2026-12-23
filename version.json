@@ -1,6 +1,6 @@
 {
-  "versionCode": 39,
-  "versionName": "5.0",
-  "apkUrl": "https://github.com/androidman206/atobis-komplit/releases/download/v5.0/AtobisKomplit-5.0.apk",
-  "notes": "الغرفة بتقول حالتها، والضيف بيجرب عنوانين ويوجّه اتصاله على شبكة Wi-Fi Direct"
+  "versionCode": 40,
+  "versionName": "5.1",
+  "apkUrl": "https://github.com/androidman206/atobis-komplit/releases/download/v5.1/AtobisKomplit-5.1.apk",
+  "notes": "سيرفر الغرفة بيفتح فورًا على كل الواجهات، والبورت بيتعلن للضيف"
 }
