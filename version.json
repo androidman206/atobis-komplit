@@ -1,6 +1,6 @@
 {
-  "versionCode": 32,
-  "versionName": "4.3",
-  "apkUrl": "https://github.com/androidman206/atobis-komplit/releases/download/v4.3/AtobisKomplit-4.3.apk",
-  "notes": "تدفق جديد للمجموعة: اعمل غرفة → ابحث عن الناس → ابدأ اللعب + إصلاح الاكتشاف والتشخيص"
+  "versionCode": 33,
+  "versionName": "4.4",
+  "apkUrl": "https://github.com/androidman206/atobis-komplit/releases/download/v4.4/AtobisKomplit-4.4.apk",
+  "notes": "اتصال مباشر Wi-Fi Direct كمسار إضافي + إصلاحات الاكتشاف والتدفق"
 }
