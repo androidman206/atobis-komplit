@@ -1,6 +1,6 @@
 {
-  "versionCode": 37,
-  "versionName": "4.8",
-  "apkUrl": "https://github.com/androidman206/atobis-komplit/releases/download/v4.8/AtobisKomplit-4.8.apk",
-  "notes": "العب مع مجموعة بقى على Wi-Fi Direct: من غير إنترنت ومن غير راوتر"
+  "versionCode": 38,
+  "versionName": "4.9",
+  "apkUrl": "https://github.com/androidman206/atobis-komplit/releases/download/v4.9/AtobisKomplit-4.9.apk",
+  "notes": "إصلاح Wi-Fi Direct: التطبيق بيلاقي الغرفة بعد ما النظام يوافق على الاتصال"
 }
