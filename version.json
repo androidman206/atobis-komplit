@@ -1,6 +1,6 @@
 {
-  "versionCode": 41,
-  "versionName": "5.2",
-  "apkUrl": "https://github.com/androidman206/atobis-komplit/releases/download/v5.2/AtobisKomplit-5.2.apk",
-  "notes": "الضيف بيربط الاتصال على شبكة Wi-Fi Direct نفسها قبل ما يتصل، مع حالة واضحة على الشاشة"
+  "versionCode": 42,
+  "versionName": "3.8.2",
+  "apkUrl": "https://github.com/androidman206/atobis-komplit/releases/download/v3.8.2/AtobisKomplit-3.8.2.apk",
+  "notes": "النسخة المستقرة الموصى بها — نفس 3.8.1 مع التحديث الاختياري"
 }
