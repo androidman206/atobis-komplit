@@ -1,6 +1,6 @@
 {
-  "versionCode": 24,
-  "versionName": "3.6",
-  "apkUrl": "https://github.com/androidman206/atobis-komplit/releases/download/v3.6/AtobisKomplit-3.6.apk",
-  "notes": ""
+  "versionCode": 25,
+  "versionName": "3.7",
+  "apkUrl": "https://github.com/androidman206/atobis-komplit/releases/download/v3.7/AtobisKomplit-3.7.apk",
+  "notes": "إصلاح بانتظار المضيف في الجولة التانية + الشاشة تفضل منورة"
 }
