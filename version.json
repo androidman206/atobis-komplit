@@ -1,6 +1,6 @@
 {
-  "versionCode": 35,
-  "versionName": "4.6",
-  "apkUrl": "https://github.com/androidman206/atobis-komplit/releases/download/v4.6/AtobisKomplit-4.6.apk",
-  "notes": "واجهة أبسط للعب مع مجموعة: اعمل غرفة أو ابحث عن غرف، وزرار أضف لاعبين جوّه الغرفة"
+  "versionCode": 36,
+  "versionName": "4.7",
+  "apkUrl": "https://github.com/androidman206/atobis-komplit/releases/download/v4.7/AtobisKomplit-4.7.apk",
+  "notes": "الضيف بيدخل الغرفة بنفسه من البحث، والمضيف مش محتاج يضيف حد"
 }
