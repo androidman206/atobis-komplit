@@ -1,6 +1,6 @@
 {
-  "versionCode": 31,
-  "versionName": "4.2",
-  "apkUrl": "https://github.com/androidman206/atobis-komplit/releases/download/v4.2/AtobisKomplit-4.2.apk",
-  "notes": "إصلاح قفل «اعمل غرفة» + بحث تلقائي عن الأجهزة على الشبكة + إصلاح التحديث"
+  "versionCode": 32,
+  "versionName": "4.3",
+  "apkUrl": "https://github.com/androidman206/atobis-komplit/releases/download/v4.3/AtobisKomplit-4.3.apk",
+  "notes": "تدفق جديد للمجموعة: اعمل غرفة → ابحث عن الناس → ابدأ اللعب + إصلاح الاكتشاف والتشخيص"
 }
