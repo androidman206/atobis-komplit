@@ -1,6 +1,6 @@
 {
-  "versionCode": 42,
-  "versionName": "3.8.2",
-  "apkUrl": "https://github.com/androidman206/atobis-komplit/releases/download/v3.8.2/AtobisKomplit-3.8.2.apk",
-  "notes": "النسخة المستقرة الموصى بها — نفس 3.8.1 مع التحديث الاختياري"
+  "versionCode": 43,
+  "versionName": "6.0",
+  "apkUrl": "https://github.com/androidman206/atobis-komplit/releases/download/v6.0/AtobisKomplit-6.0.apk",
+  "notes": "تحقق الفئة أوفلاين: الكلمة اللي من صنف تاني بتترفض (زي «كرسي» مش من «أكلة»)، وأي كلمة مش متأكدين منها بتعدي — من غير إنترنت"
 }
